@@ -1,0 +1,50 @@
+{
+  // Needs the "Python Debugger" VS Code extension. Pick a config in Run and Debug (F5).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      // No --reload: the reloader runs the app in a child process, which breakpoints miss.
+      "args": ["app.main:app", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      // OPENAI_API_KEY comes from backend/.env. These point everything else at local services.
+      "env": {
+        "FIRESTORE_EMULATOR_HOST": "localhost:8089",
+        "GOOGLE_CLOUD_PROJECT": "demo-local",
+        "MCP_URL": "http://localhost:8100"
+      },
+      "preLaunchTask": "Firestore emulator",
+      "justMyCode": true
+    },
+    {
+      // Assumes the cloud-mcp repo is checked out next to this one.
+      "name": "MCP server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "server.py",
+      "cwd": "${workspaceFolder}/../cloud_mcp",
+      "python": "${workspaceFolder}/../cloud_mcp/.venv/bin/python",
+      "env": { "PORT": "8100" },
+      "justMyCode": true
+    },
+    {
+      "name": "Frontend (Vite)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      // Starts the emulator, MCP server, backend, and frontend together.
+      "name": "Full stack",
+      "configurations": ["MCP server", "Backend (FastAPI)", "Frontend (Vite)"],
+      "stopAll": true
+    }
+  ]
+}

@@ -34,6 +34,16 @@ npm install
 npm run dev                   # http://localhost:5173
 ```
 
+## Debug in VS Code
+
+Needs the **Python Debugger** extension, and the `cloud-mcp` repo checked out next to this one (`../cloud_mcp`, with `uv sync` run there).
+
+1. Put your OpenAI key in `backend/.env` (see `.env.example`).
+2. Run and Debug (F5), then pick **Full stack**. It starts the Firestore emulator, the MCP server (port 8100), the backend (port 8000), and the frontend (http://localhost:5173).
+3. Set breakpoints anywhere in `backend/app/` or `../cloud_mcp/server.py`.
+
+Everything is local except OpenAI: the emulator replaces Firestore, and the backend calls the local MCP server with no token. Configs are in [.vscode/launch.json](.vscode/launch.json).
+
 ## Deploy
 
 ### Frontend: Vercel (one time)
