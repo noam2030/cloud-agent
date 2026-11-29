@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Local Firestore, so debugging never touches the real database.
+      // VS Code waits for the "now running" line before starting the backend.
+      "label": "Firestore emulator",
+      "type": "shell",
+      "command": "gcloud emulators firestore start --host-port=localhost:8089",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activesBegins": true,
+          "beginsPattern": "Executing",
+          "endsPattern": "Dev App Server is now running"
+        }
+      }
+    }
+  ]
+}
